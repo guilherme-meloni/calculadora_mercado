@@ -1,15 +1,11 @@
 <script>
   import { bottomSheetOpen, bottomSheetContent } from '../lib/store.js';
-  import ListsPanel     from './panels/ListsPanel.svelte';
-  import TemplatesPanel from './panels/TemplatesPanel.svelte';
   import HistoryPanel   from './panels/HistoryPanel.svelte';
   import ScannerPanel   from './panels/ScannerPanel.svelte';
   import ProductsPanel  from './panels/ProductsPanel.svelte';
   import InputCard      from './InputCard.svelte';
 
   const panels = {
-    lists:     { title: '📋 Minhas Listas',  comp: ListsPanel     },
-    templates: { title: '⭐ Templates',       comp: TemplatesPanel },
     history:   { title: '🕐 Histórico',      comp: HistoryPanel   },
     scanner:   { title: '📷 Escanear',        comp: ScannerPanel   },
     products:  { title: '📦 Produtos',        comp: ProductsPanel  },
@@ -79,7 +75,7 @@
 .sheet-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(60, 32, 48, 0.35);
+  background: rgba(20, 48, 31, 0.45);
   z-index: 90;
   animation: fadeIn 0.2s ease forwards;
 }
@@ -90,13 +86,13 @@
   bottom: 0; left: 0; right: 0;
   max-height: 82dvh;
   background: var(--bg);
-  border-radius: 28px 28px 0 0;
-  border: 2px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  border: 2px solid var(--ink);
   border-bottom: none;
   z-index: 100;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 -8px 32px rgba(60, 32, 48, 0.15);
+  box-shadow: 0 -4px 0 var(--ink);
   transform: translateZ(0);
   -webkit-transform: translateZ(0);
   animation: sheetUp 0.32s cubic-bezier(0.32,0.72,0,1) forwards;
@@ -110,7 +106,7 @@
 .sheet-handle {
   width: 36px; height: 5px;
   border-radius: 999px;
-  background: var(--border);
+  background: var(--ink);
   margin: 12px auto 0;
   flex-shrink: 0;
 }
@@ -122,14 +118,15 @@
   flex-shrink: 0;
 }
 .sheet-title {
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--text);
 }
 .sheet-close {
   width: 36px; height: 36px;
   border-radius: 50%;
-  border: 1.5px solid var(--border);
+  border: 2px solid var(--ink);
   background: var(--surface);
   font-size: 0.9rem;
   color: var(--text3);

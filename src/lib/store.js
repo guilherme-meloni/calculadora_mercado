@@ -84,23 +84,19 @@ function createAppStore() {
       })
     },
 
+    // Finaliza a compra: arquiva a lista e SEMPRE abre uma lista nova e vazia
     archiveList(id) {
       update(state => {
         const list = state.lists.find(l => l.id === id)
-        if (list) {
-          list.archived = true
-        }
-        // Se arquivou a lista ativa, muda para outra ou cria uma nova
+        if (!list) return state
+        list.archived = true
+        list.finalizedAt = new Date().toISOString()
+
         if (state.activeId === id) {
-          const remaining = state.lists.filter(l => !l.archived)
-          if (remaining.length > 0) {
-            state.activeId = remaining[0].id
-          } else {
-            const newId = state.lists.reduce((max, l) => Math.max(max, l.id), 0) + 1
-            const newList = { id: newId, name: 'Minha Lista', items: [], isTemplate: false, archived: false }
-            state.lists.push(newList)
-            state.activeId = newId
-          }
+          const newId = state.lists.reduce((max, l) => Math.max(max, l.id), 0) + 1
+          const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
+          state.lists = [{ id: newId, name: `Compra ${hoje}`, items: [], isTemplate: false, archived: false }, ...state.lists]
+          state.activeId = newId
         }
         return { ...state }
       })
@@ -291,10 +287,11 @@ function createAppStore() {
 export const appStore = createAppStore()
 
 // Navegação e UI
-export const activeView = writable('home') // 'home' | 'calculadora' (calculadora = adicionar + ver o carrinho, junto)
+export const activeView = writable('home') // 'home' (placar) | 'calculadora' (compra: total + adicionar + lista, tudo numa tela)
 export const sortOrder = writable('default') // 'default' | 'name' | 'price-asc' | 'price-desc'
 export const bottomSheetOpen = writable(false)
 export const bottomSheetContent = writable(null) // 'lists' | 'templates' | 'history'
+export const toast = writable(null) // { texto, ts } — aviso rápido global
 export const ultimoAdicionado = writable(null) // { nome, ts } — pra mostrar aviso na Calculadora
 
 // Derived store para os itens da lista ativa (compatibilidade com componentes existentes)
@@ -332,3 +329,12 @@ export const itemsActions = {
   editPrice: (id, price) => appStore.editItemPrice(id, price),
   editQty: (id, qty) => appStore.editItemQty(id, qty)
 }
+
+// Total da compra atual (listas-modelo não entram na competição)
+export const totalAtual = derived(activeList, $l => {
+  if (!$l || $l.isTemplate) return { total: 0, itens: 0 }
+  return {
+    total: $l.items.reduce((a, i) => a + i.preco * i.qty, 0),
+    itens: $l.items.length
+  }
+})

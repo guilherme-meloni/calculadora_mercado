@@ -1,29 +1,37 @@
 <script>
   import { onMount } from 'svelte'
-  import { appStore, items, bottomSheetOpen, activeView } from './lib/store.js'
+  import { appStore, items, bottomSheetOpen, activeView, toast } from './lib/store.js'
+  import { iniciarVersus, convite, versus, previa } from './lib/versus.js'
+  import { tremer } from './lib/avisos.js'
+  import SalaChat from './components/SalaChat.svelte'
+  import SalaBotao from './components/SalaBotao.svelte'
   import TopBar from './components/TopBar.svelte'
   import BottomSheet from './components/BottomSheet.svelte'
   import BottomNav from './components/BottomNav.svelte'
-  import InputCard from './components/InputCard.svelte'
-  import ItemList from './components/ItemList.svelte'
+  import Compra from './components/Compra.svelte'
   import Sidebar from './components/Sidebar.svelte'
   import Modal from './components/Modal.svelte'
   import Home from './components/Home.svelte'
 
   let modalConfig = null
+  let toastTexto = null
+  let toastTimer
 
-  $: remainingItems = $items.filter(i => !i.checked).length
-
-  // Atualiza o Badge do App (Bolinha no ícone)
-  $: {
-    if ('setAppBadge' in navigator) {
-      if (remainingItems > 0) {
-        navigator.setAppBadge(remainingItems).catch(() => {});
-      } else {
-        navigator.clearAppBadge().catch(() => {});
-      }
-    }
+  $: if ($toast) {
+    toastTexto = $toast.texto
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => toastTexto = null, 3200)
   }
+  $: if ($previa) toast.set({ texto: $previa.texto, ts: $previa.ts })
+
+  let tremendo = false
+  let ultimoTremer = 0
+  $: if ($tremer !== ultimoTremer) {
+    ultimoTremer = $tremer
+    tremendo = true
+    setTimeout(() => tremendo = false, 650)
+  }
+  $: if ($versus.aviso) toast.set({ texto: $versus.aviso.texto, ts: $versus.aviso.ts })
 
   function showModal(config) {
     return new Promise((resolve) => {
@@ -71,13 +79,7 @@
     const params = new URLSearchParams(window.location.search);
     const action = params.get('action');
 
-    if (action === 'new-list') {
-      const name = await showModal({ title: 'Nova Lista', message: 'Como se chama sua lista?', type: 'prompt' });
-      if (name) appStore.createList(name);
-    } else if (action === 'new-template') {
-      const name = await showModal({ title: 'Novo Template', message: 'Nome para o modelo:', type: 'prompt' });
-      if (name) appStore.createList(name, true);
-    } else if (action === 'new-product') {
+    if (action === 'new-product') {
       setTimeout(() => {
         document.getElementById('inp-nome')?.focus();
       }, 500);
@@ -88,10 +90,19 @@
 
   onMount(() => {
     handleShortcuts()
+    iniciarVersus()
+
+    // link/QR da sala: /?sala=ABCDE
+    const sala = new URLSearchParams(window.location.search).get('sala')
+    if (sala) {
+      convite.set(sala.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5))
+      activeView.set('home')
+      window.history.replaceState({}, '', '/')
+    }
   })
 </script>
 
-<div class="app-container">
+<div class="app-container" class:tremendo>
   <TopBar />
 
   <div class="layout-wrapper">
@@ -105,8 +116,7 @@
       {#if $activeView === 'home'}
         <Home />
       {:else}
-        <InputCard />
-        <ItemList />
+        <Compra />
       {/if}
       <div class="footer-spacer" aria-hidden="true"></div>
     </main>
@@ -116,6 +126,12 @@
     <BottomNav />
   {/if}
   <BottomSheet />
+  <SalaBotao />
+  <SalaChat />
+
+  {#if toastTexto}
+    <div class="toast" role="status">{toastTexto}</div>
+  {/if}
 
   {#if modalConfig}
     <Modal 
@@ -129,7 +145,7 @@
 <style>
   .app-container {
     min-height: 100dvh;
-    padding-top: calc(70px + env(safe-area-inset-top, 0px));
+    padding-top: calc(82px + env(safe-area-inset-top, 0px));
   }
 
   .layout-wrapper {
@@ -147,6 +163,20 @@
     gap: 12px;
     width: 100%;
   }
+
+  .tremendo { animation: tremeTela .6s ease; }
+  @keyframes tremeTela { 0%,100% { transform: translateX(0); } 10% { transform: translateX(-9px); } 30% { transform: translateX(9px); } 50% { transform: translateX(-7px); } 70% { transform: translateX(6px); } 90% { transform: translateX(-3px); } }
+
+  .toast {
+    position: fixed; left: 50%; transform: translateX(-50%); z-index: 500;
+    bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    max-width: 88%; text-align: center;
+    background: var(--ink); color: var(--luigi-bege);
+    border: 2px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--luigi-verde);
+    padding: 10px 16px; font-weight: 800; font-size: 14px;
+    animation: popIn .25s ease;
+  }
+  @media (min-width: 768px) { .toast { bottom: 24px; } }
 
   .footer-spacer {
     height: 90px;
@@ -169,7 +199,7 @@
       border-radius: var(--radius-lg);
       padding: 24px;
       position: sticky;
-      top: calc(90px + env(safe-area-inset-top, 0px));
+      top: calc(96px + env(safe-area-inset-top, 0px));
       height: fit-content;
       max-height: calc(100dvh - 140px);
       overflow-y: auto;

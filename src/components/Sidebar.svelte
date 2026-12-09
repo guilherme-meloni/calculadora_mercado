@@ -1,11 +1,9 @@
 <script>
-  import ListsPanel from './panels/ListsPanel.svelte';
-  import TemplatesPanel from './panels/TemplatesPanel.svelte';
   import HistoryPanel from './panels/HistoryPanel.svelte';
   import ScannerPanel from './panels/ScannerPanel.svelte';
   import ProductsPanel from './panels/ProductsPanel.svelte';
 
-  let openSection = 'lists'; // 'lists' | 'templates' | 'history' | 'scanner' | 'products'
+  let openSection = 'scanner'; // 'scanner' | 'history' | 'products'
 </script>
 
 <div class="sidebar-inner">
@@ -16,8 +14,6 @@
 
   {#each [
     { key: 'scanner',   title: '📷 Escanear',        component: ScannerPanel },
-    { key: 'lists',     title: '📋 Minhas Listas',    component: ListsPanel },
-    { key: 'templates', title: '⭐ Templates',  component: TemplatesPanel },
     { key: 'history',   title: '🕐 Histórico', component: HistoryPanel },
     { key: 'products',  title: '📦 Produtos',  component: ProductsPanel },
   ] as section}

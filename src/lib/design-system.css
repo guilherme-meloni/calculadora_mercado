@@ -1,25 +1,33 @@
 :root {
-  /* Paleta Original Gruvbox Pastel Rosa */
-  --bg:       #FFF8F5;   /* creme quente — fundo da página */
-  --surface:  #FFFFFF;   /* branco puro — cards */
-  --surface2: #FFF0F5;   /* rosa claríssimo — hover/inputs */
-  
-  --border:   #F2C4CE;   /* rosa pastel suave */
-  --border2:  #E8A0B0;   /* rosa médio — destaque */
-  
-  --accent:   #C2546E;   /* rosa âncora — botões, destaque */
-  --accent2:  #A8C5A0;   /* verde feira — label ativo */
+  /* Paleta Luigi */
+  --luigi-bege:   #FFE3B3;
+  --luigi-lima:   #C2DD6C;
+  --luigi-verde:  #79CE67;
+  --luigi-escuro: #30B155;
+  --gradiente:    linear-gradient(90deg, #FFE3B3 0%, #30B155 100%);
 
-  --green:    #6B9E6B;   /* confirmações, subtotais */
-  --red:      #D95858;   /* erros, remover */
-  --yellow:   #D4A843;   /* avisos, estrelas */
-  --blue:     #7BAFC4;   /* infos, links */
+  /* Neutros de apoio (texto e papel) */
+  --ink:      #14301F;   /* texto e contornos dos blocos */
+  --bg:       #FFE3B3;
+  --surface:  #FFFAEF;   /* papel dos blocos */
+  --surface2: color-mix(in srgb, var(--bg) 35%, var(--surface)); /* inputs, hover */
 
-  --text:     #3C2030;   /* quase-preto quente — principal */
-  --text2:    #6B3040;   /* marrom-rosa — secundário */
-  --text3:    #B07088;   /* rosa médio — dicas, labels */
+  --border:   color-mix(in srgb, var(--ink) 22%, var(--surface)); /* divisórias suaves */
+  --border2:  var(--luigi-lima);   /* destaque */
 
-  /* Cores de apoio para o novo sistema */
+  --accent:   #30B155;   /* botões principais */
+  --accent2:  #C2DD6C;
+  --on-accent: #14301F;
+
+  --green:    #30B155;
+  --red:      #D4442E;
+  --yellow:   #E8A317;
+  --blue:     #3F8FB0;
+
+  --text:     #14301F;
+  --text2:    color-mix(in srgb, var(--ink) 82%, var(--surface));
+  --text3:    color-mix(in srgb, var(--ink) 68%, var(--surface));
+
   --color-pink-strong: var(--accent);
   --color-text: var(--text);
   --color-text-soft: var(--text3);
@@ -28,23 +36,25 @@
   --color-success: var(--green);
   --color-warning: var(--yellow);
 
-  /* Geometria Chubby */
-  --radius-sm:   12px;
-  --radius-md:   18px;
-  --radius-lg:   24px;
-  --radius-xl:   32px;
+  /* Geometria: blocos retos, cantos curtos */
+  --radius-sm:   8px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   18px;
   --radius-pill: 999px;
 
-  --font-main: 'Nunito', sans-serif;
+  --bloco-borda: 2px solid var(--ink);
+  --bloco-sombra: 3px 3px 0 var(--ink);
 
-  /* Z-index layers */
+  --font-main: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+
   --z-content:     1;
   --z-sheet:       100;
   --z-totalbar:    200;
   --z-overlay:     90;
 }
 
-/* Fundo da Página Original */
 body, html, #app, .app {
   min-height: 100dvh;
   background: var(--bg);
@@ -55,32 +65,46 @@ body, html, #app, .app {
   overflow-x: hidden;
 }
 
-/* Classe .glass redefinida para Estilo Sólido (Original) */
+/* animação suave só durante a troca de tema */
+.trocando-tema *, .trocando-tema *::before, .trocando-tema *::after {
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease, fill .35s ease !important;
+}
+
+/* .glass agora é o "bloco": papel + contorno de tinta + sombra dura */
 .glass {
   background: var(--surface);
-  border: 1.5px solid var(--border);
-  box-shadow: 0 4px 12px rgba(60, 32, 48, 0.06);
+  border: var(--bloco-borda);
+  box-shadow: var(--bloco-sombra);
   position: relative;
   overflow: hidden;
 }
-
-.glass-heavy {
-  background: var(--surface);
-  border: 2px solid var(--border2);
-  box-shadow: 0 8px 24px rgba(60, 32, 48, 0.1);
-}
-
-.glass:hover {
-  border-color: var(--border2);
-  background: var(--surface);
-}
-
-.glass:active {
-  background: var(--surface2);
-}
-
-/* Remover os pseudo-elementos de vidro */
+.glass-heavy { box-shadow: 4px 4px 0 var(--ink); }
+.glass:hover { background: var(--surface); }
+.glass:active { background: var(--surface2); }
 .glass::before, .glass::after { display: none !important; }
+
+.bloco {
+  background: var(--surface);
+  border: var(--bloco-borda);
+  box-shadow: var(--bloco-sombra);
+  border-radius: var(--radius-lg);
+}
+.btn-bloco {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--bloco-borda);
+  border-radius: var(--radius-md);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+}
+.btn-bloco:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.btn-bloco.claro { background: var(--surface); }
+.btn-bloco.lima { background: var(--luigi-lima); }
 
 /* Anti-zoom iOS em inputs */
 @media screen and (max-width: 767px) {
@@ -107,11 +131,11 @@ input, textarea {
 ::-webkit-scrollbar { display: none; }
 * { scrollbar-width: none; }
 
-::selection { background: var(--border); color: var(--text); }
+::selection { background: var(--luigi-lima); color: var(--text); }
 
-h1, h2, h3 { font-weight: 900; color: var(--text); margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; color: var(--text); margin: 0; }
 p, span, label { font-weight: 600; color: var(--text2); }
-.price { font-weight: 900; font-variant-numeric: tabular-nums; }
+.price { font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums; }
 
 /* Animações do Sistema */
 @keyframes slideUpSheet {

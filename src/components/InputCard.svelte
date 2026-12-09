@@ -1,6 +1,7 @@
 <script>
   import { itemsActions, activeList, bottomSheetContent, bottomSheetOpen, ultimoAdicionado } from '../lib/store.js'
   import { parsePrice } from '../lib/utils.js'
+  import { Plus, ScanBarcode } from 'lucide-svelte'
 
   const CATS = ['🛒','🥩','🥬','🥛','🧴','🍞','🧃','🧹','🐾']
   let selCat = '🛒'
@@ -46,209 +47,104 @@
   }
 </script>
 
-<div class="card pop-in" class:focused class:shake>
-  {#if avisoTexto}
-    <p class="aviso-adicionado">{avisoTexto}</p>
-  {/if}
-
-  <button class="btn-scan" on:click={abrirScanner}>📷 Escanear código de barras</button>
-  <p class="ou">ou adicione manualmente</p>
-
-  <div class="cats">
-    {#each CATS as c}
-      <button
-        class="cat"
-        class:active={selCat === c}
-        on:click={() => selCat = c}
-        title={c}
-      >{c}</button>
-    {/each}
-    <button class="cat cat-custom" on:click={openEmojiPicker} title="Emoji Personalizado">
-      🎨
+<div class="card" class:shake>
+  <div class="linha">
+    <button class="scan" on:click={abrirScanner} aria-label="Escanear código de barras" title="Escanear código de barras">
+      <ScanBarcode size={22} strokeWidth={2.4} />
+    </button>
+    <input
+      id="inp-nome"
+      class="in-nome"
+      type="text"
+      placeholder="Produto"
+      aria-label="Nome do produto"
+      bind:value={nome}
+      on:keydown={onKey}
+      autocomplete="off"
+      autocorrect="off"
+    />
+    <input
+      id="inp-preco"
+      class="in-preco"
+      type="text"
+      inputmode="decimal"
+      placeholder="0,00"
+      aria-label={isTemplate ? 'Preço estimado' : 'Preço'}
+      bind:value={preco}
+      on:keydown={onKey}
+      autocomplete="off"
+    />
+    <button class="add" on:click={add} aria-label="Adicionar" class:is-template={isTemplate}>
+      <Plus size={24} strokeWidth={3.2} />
     </button>
   </div>
 
-  <div class="fields">
-    <div class="fw">
-      <label for="inp-nome">Produto</label>
-      <input
-        id="inp-nome"
-        type="text"
-        placeholder="ex: Leite integral"
-        bind:value={nome}
-        on:keydown={onKey}
-        on:focus={() => focused = true}
-        on:blur={() => focused = false}
-        autocomplete="off"
-        autocorrect="off"
-      />
-    </div>
-    <div class="fw fw-price">
-      <label for="inp-preco">{isTemplate ? 'Preço Est.' : 'Preço'}</label>
-      <input
-        id="inp-preco"
-        type="text"
-        inputmode="decimal"
-        placeholder="0,00"
-        bind:value={preco}
-        on:keydown={onKey}
-        on:focus={() => focused = true}
-        on:blur={() => focused = false}
-        autocomplete="off"
-      />
-    </div>
+  <div class="cats" role="group" aria-label="Categoria">
+    {#each CATS as c}
+      <button class="cat" class:active={selCat === c} on:click={() => selCat = c} title={c}>{c}</button>
+    {/each}
+    <button class="cat" on:click={openEmojiPicker} title="Outro emoji" aria-label="Outro emoji">+</button>
   </div>
 
-  <button class="btn-add" class:is-template={isTemplate} on:click={add}>
-    {isTemplate ? '+ Adicionar ao template' : '+ Adicionar ao carrinho'}
-  </button>
+  {#if avisoTexto}
+    <p class="aviso-adicionado">{avisoTexto}</p>
+  {/if}
 </div>
 
 <style>
   .card {
     background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: 0 4px 12px rgba(60, 32, 48, 0.05);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 12px;
+    display: flex; flex-direction: column; gap: 10px;
   }
-  .card.focused {
-    border-color: var(--accent);
-    box-shadow: 0 8px 24px rgba(60, 32, 48, 0.1);
-    transform: scale(1.01);
-  }
-  .card.shake {
-    animation: shakeAnim 0.4s ease;
-  }
+  .card.shake { animation: shakeAnim 0.4s ease; }
   @keyframes shakeAnim {
     0%,100% { transform: translateX(0); }
-    15%      { transform: translateX(-7px); }
-    35%      { transform: translateX(7px); }
-    55%      { transform: translateX(-4px); }
-    75%      { transform: translateX(4px); }
+    15% { transform: translateX(-7px); } 35% { transform: translateX(7px); }
+    55% { transform: translateX(-4px); } 75% { transform: translateX(4px); }
   }
+
+  .linha { display: flex; gap: 8px; align-items: stretch; }
+  .scan, .add {
+    width: 46px; flex-shrink: 0; cursor: pointer;
+    border: 2px solid var(--ink); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; color: var(--ink);
+  }
+  .scan { background: var(--luigi-lima); }
+  .add { background: var(--accent); color: var(--on-accent); box-shadow: 2px 2px 0 var(--ink); }
+  .add.is-template { background: var(--yellow); }
+  .scan:active { transform: scale(.94); }
+  .add:active { transform: translate(2px, 2px); box-shadow: none; }
+
+  input {
+    min-width: 0;
+    background: var(--surface2);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 0 12px; height: 46px;
+    font-family: inherit; font-size: 16px; font-weight: 700; color: var(--ink);
+    outline: none; -webkit-appearance: none;
+  }
+  input::placeholder { color: var(--text3); opacity: .55; font-weight: 600; }
+  input:focus { background: var(--surface); box-shadow: 2px 2px 0 var(--ink); }
+  .in-nome { flex: 1; }
+  .in-preco { width: 86px; flex-shrink: 0; text-align: right; font-family: var(--font-display); font-weight: 800; }
+
+  .cats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 4px; }
+  .cat {
+    flex-shrink: 0; width: 38px; height: 34px; cursor: pointer;
+    background: var(--surface); border: 2px solid var(--border); border-radius: 8px;
+    font-size: 18px; line-height: 1; font-family: inherit; font-weight: 800; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cat.active { border-color: var(--ink); background: var(--luigi-lima); box-shadow: 2px 2px 0 var(--ink); }
+  .cat:active { transform: scale(.92); }
 
   .aviso-adicionado {
-    background: var(--green, #6a9955);
-    color: var(--surface);
-    font-weight: 800;
-    font-size: 13px;
-    text-align: center;
-    padding: 10px;
-    border-radius: var(--radius-md);
-    margin-bottom: 10px;
+    margin: 0; font-size: 13px; font-weight: 800; color: var(--ink);
+    background: var(--luigi-lima); border-radius: 8px; padding: 6px 10px;
   }
-  .btn-scan {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 8px;
-    border-radius: var(--radius-lg);
-    border: 1.5px dashed var(--accent);
-    background: var(--surface2);
-    color: var(--accent);
-    font-family: inherit;
-    font-weight: 800;
-    font-size: 15px;
-    cursor: pointer;
-  }
-  .btn-scan:active { transform: scale(0.97); }
-  .ou {
-    text-align: center;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text3);
-    margin: 0 0 14px;
-  }
-
-  .cats {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-
-  .cat {
-    background: var(--surface2);
-    border: 1.5px solid var(--border);
-    border-radius: 16px;
-    padding: 10px 4px;
-    font-size: 22px;
-    cursor: pointer;
-    line-height: 1;
-    transition: all 0.2s;
-    -webkit-tap-highlight-color: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .cat.active {
-    border-color: var(--accent);
-    background: var(--surface2);
-    box-shadow: 0 0 0 3px rgba(194, 84, 110, 0.15);
-    transform: scale(1.08);
-  }
-  .cat:active { transform: scale(0.9); }
-
-  .fields { display: flex; gap: 12px; margin-bottom: 16px; }
-  .fw { flex: 1; position: relative; }
-  .fw.fw-price { flex: 0 0 110px; }
-
-  .fw label {
-    position: absolute;
-    top: 10px; left: 14px;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text3);
-    pointer-events: none;
-    transition: color 0.2s;
-  }
-  .fw:focus-within label { color: var(--accent); }
-
-  .fw input {
-    width: 100%;
-    background: var(--surface2);
-    border: 1.5px solid var(--border);
-    border-radius: 18px;
-    padding: 28px 14px 12px;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 700;
-    outline: none;
-    transition: all 0.2s;
-    -webkit-appearance: none;
-  }
-  .fw input::placeholder { color: var(--text3); opacity: 0.5; font-weight: 500; }
-  .fw input:focus {
-    border-color: var(--accent);
-    background: var(--surface);
-  }
-
-  .btn-add {
-    width: 100%;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 18px;
-    padding: 16px;
-    font-family: inherit;
-    font-weight: 900;
-    font-size: 16px;
-    letter-spacing: 0.01em;
-    cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 0 6px 20px rgba(194, 84, 110, 0.3);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .btn-add.is-template {
-    background: var(--yellow);
-    box-shadow: 0 6px 20px rgba(212, 168, 67, 0.3);
-  }
-  .btn-add:hover  { transform: translateY(-2px); }
-  .btn-add:active { transform: scale(0.96); box-shadow: 0 4px 12px rgba(194, 84, 110, 0.2); }
 </style>

@@ -42,7 +42,7 @@
   flex-direction: column;
   gap: 12px;
   margin-bottom: 8px;
-  box-shadow: 0 4px 12px rgba(60, 32, 48, 0.05);
+  box-shadow: 0 4px 12px rgba(20, 48, 31, 0.12);
 }
 .list-card-header {
   display: flex;

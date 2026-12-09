@@ -7,6 +7,9 @@
 
   let produtos = []
   let carregando = true
+  let carregandoMais = false
+  let paginaAtual = 1
+  let totalPaginas = 1
   let expandidoId = null
   let historicoPorCodigo = {}
   let historicoBrutoPorCodigo = {}
@@ -17,8 +20,20 @@
 
   async function recarregar() {
     carregando = true
-    produtos = await listarProdutos()
+    paginaAtual = 1
+    const r = await listarProdutos(1, 20)
+    produtos = r.dados
+    totalPaginas = r.totalPaginas
     carregando = false
+  }
+
+  async function carregarMais() {
+    carregandoMais = true
+    paginaAtual++
+    const r = await listarProdutos(paginaAtual, 20)
+    produtos = [...produtos, ...r.dados]
+    totalPaginas = r.totalPaginas
+    carregandoMais = false
   }
 
   async function toggle(codigo) {
@@ -63,7 +78,8 @@
     await apagarPreco(codigo, id)
     historicoBrutoPorCodigo[codigo] = await buscarHistorico(codigo)
     historicoPorCodigo[codigo] = await buscarMediaMensal(codigo)
-    produtos = await listarProdutos()
+    const r = await listarProdutos(1, 20 * paginaAtual)
+    produtos = r.dados
   }
 
   function formatarData(iso) {
@@ -140,17 +156,29 @@
       </li>
     {/each}
   </ul>
+
+  {#if paginaAtual < totalPaginas}
+    <button class="btn-carregar-mais" on:click={carregarMais} disabled={carregandoMais}>
+      {carregandoMais ? 'Carregando…' : 'Carregar mais'}
+    </button>
+  {/if}
 {/if}
 
 <style>
   .status { text-align: center; padding: 24px; font-weight: 700; color: var(--text2); }
+  .btn-carregar-mais {
+    width: 100%; margin-top: 10px; padding: 12px; border-radius: var(--radius-md);
+    border: 1.5px dashed var(--border); background: none; color: var(--text2);
+    font-weight: 800; font-size: 0.8rem;
+  }
+  .btn-carregar-mais:disabled { opacity: 0.5; }
   .prod-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
   .prod-item {
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: var(--radius-md);
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(60, 32, 48, 0.04);
+    box-shadow: 0 4px 12px rgba(20, 48, 31, 0.12);
   }
   .prod-item.expanded { border-color: var(--border2); }
   .prod-row {

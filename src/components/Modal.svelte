@@ -109,7 +109,7 @@
   .modal-overlay {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(40, 20, 30, 0.65);
+    background: rgba(20, 48, 31, 0.6);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -178,7 +178,7 @@
   input:focus, textarea:focus {
     border-color: var(--accent);
     background: var(--surface);
-    box-shadow: 0 0 0 4px rgba(194, 84, 110, 0.1);
+    box-shadow: 0 0 0 4px rgba(20, 48, 31, 0.25);
   }
 
   textarea {
@@ -237,7 +237,7 @@
     border-color: var(--accent);
     background: var(--surface2);
     transform: scale(1.1);
-    box-shadow: 0 4px 10px rgba(194, 84, 110, 0.15);
+    box-shadow: 0 4px 10px rgba(20, 48, 31, 0.25);
   }
 
   .custom-emoji {
@@ -284,8 +284,8 @@
   .btn-confirm {
     background: var(--accent);
     border: none;
-    color: white;
-    box-shadow: 0 6px 20px rgba(194, 84, 110, 0.3);
+    color: var(--on-accent);
+    box-shadow: 0 6px 20px rgba(20, 48, 31, 0.25);
   }
   .btn-confirm:active { transform: scale(0.96); }
 </style>

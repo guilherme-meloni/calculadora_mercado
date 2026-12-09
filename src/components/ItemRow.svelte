@@ -101,7 +101,7 @@
     gap: 10px;
     transition: all 0.2s;
     animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: 0 4px 12px rgba(60, 32, 48, 0.04);
+    box-shadow: 0 4px 12px rgba(20, 48, 31, 0.12);
   }
   .item:hover { border-color: var(--border2); }
 

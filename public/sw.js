@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marketmallow-v3';
+const CACHE_NAME = 'marketmallow-v4';
 
 // Arquivos críticos para o app abrir
 const CORE_ASSETS = [
@@ -29,6 +29,14 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   // Apenas intercepta requisições do próprio site (GET)
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) {
+    return;
+  }
+
+  // Páginas (HTML): rede primeiro, pra pegar a versão nova logo após um deploy
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match('/index.html'))
+    );
     return;
   }
 

@@ -88,7 +88,7 @@
 }
 .btn-save {
   background: var(--yellow);
-  color: white;
+  color: var(--on-accent);
   border: none;
   border-radius: var(--radius-md);
   padding: 0 16px;

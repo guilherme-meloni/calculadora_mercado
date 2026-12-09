@@ -133,3 +133,14 @@ playwright/.cache/
 *.orig
 *.rej
 
+
+
+# ── Dados do servidor (banco SQLite em modo WAL não pode ir pro Git) ──
+mercado-api/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# ── Pacotes de atualização ────────────────────
+*.zip

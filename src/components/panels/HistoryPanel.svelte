@@ -99,7 +99,7 @@
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(60, 32, 48, 0.04);
+  box-shadow: 0 4px 12px rgba(20, 48, 31, 0.12);
 }
 .history-item.expanded {
   border-color: var(--border2);

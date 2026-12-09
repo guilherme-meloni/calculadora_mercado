@@ -3,7 +3,7 @@ FROM node:24-alpine
 WORKDIR /app
 COPY package.json ./
 RUN npm install --omit=dev
-COPY server.js ./
+COPY server.js schemas.js versus.js ./
 
 EXPOSE 3011
 CMD ["node", "server.js"]

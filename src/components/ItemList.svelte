@@ -1,21 +1,20 @@
 <script>
-  import { items, activeList, sortOrder } from '../lib/store.js'
+  import { items, sortOrder } from '../lib/store.js'
   import ProductCard from './ProductCard.svelte'
 
-  $: isTemplate = $activeList?.isTemplate || false
 </script>
 
 {#if $items.length === 0}
   <div class="empty">
-    <div class="empty-icon">🧺</div>
+    
     <div class="empty-title">Carrinho vazio</div>
     <div class="empty-sub">
-      Adicione produtos acima.<br>Use Enter para adicionar rápido.
+      Escreva o nome e o preço acima e toque em +.
     </div>
   </div>
 {:else}
   <div class="list-header">
-    <div class="sec">{$activeList?.name || 'Lista de compras'}</div>
+    <div class="sec">Itens da compra</div>
     
     <div class="sort-box">
       <select bind:value={$sortOrder} class="sort-select">
@@ -29,103 +28,21 @@
 
   <div class="list">
     {#each $items as item (item.id)}
-      <ProductCard {item} {isTemplate} />
+      <ProductCard {item} />
     {/each}
   </div>
 {/if}
 
 <style>
-  .list-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding: 2px 16px 10px;
-    gap: 12px;
-  }
-
-  .sec {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text3);
-    padding-bottom: 4px;
-  }
-  .sec::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  .sort-box {
-    margin-bottom: 2px;
-  }
-
+  .list-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 2px 0; }
+  .sec { flex: 1; min-width: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sort-select {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    padding: 4px 8px;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--text2);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    outline: none;
-    cursor: pointer;
-    transition: all 0.2s;
+    background: var(--surface); border: 2px solid var(--ink); border-radius: 8px;
+    padding: 6px 8px; font-family: inherit; font-weight: 700; font-size: 13px; color: var(--ink);
   }
-  .sort-select:focus { border-color: var(--accent); }
-
-  .empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 60px 20px;
-    gap: 10px;
-  }
-  .empty-icon {
-    width: 68px; height: 68px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    margin-bottom: 6px;
-  }
-  .empty-title { font-size: 16px; font-weight: 700; color: var(--text2); }
-  .empty-sub { font-size: 13px; color: var(--text3); text-align: center; line-height: 1.6; }
-
-  .sec {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 2px 20px 10px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text3);
-  }
-  .sec::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  .list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 0 16px;
-  }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .empty { text-align: center; padding: 28px 16px; border: 2px dashed var(--ink); border-radius: 14px; }
+  .empty-icon { font-size: 34px; margin-bottom: 6px; }
+  .empty-title { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; color: var(--ink); }
+  .empty-sub { font-size: 13px; font-weight: 600; color: var(--text3); margin-top: 4px; line-height: 1.4; }
 </style>
