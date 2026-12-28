@@ -118,8 +118,8 @@ O que acontece por baixo dos panos:
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/seu-usuario/calculadora-mercado.git
-cd calculadora-mercado
+git clone https://github.com/guilherme-meloni/calculadora_mercado.git
+cd calculadora_mercado
 
 # 2. Instale as dependências
 npm install
@@ -134,13 +134,13 @@ Abra **http://localhost:5173** e divirta-se. 🎉
 
 ## 📄 Licença
 
-Distribuído sob a licença MIT. Veja `LICENSE` para mais informações.
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais informações.
 
 ---
 
 <div align="center">
 
-Feito com ☕ e muito `svelte store` por **você**
+Feito com ☕ e muito `svelte store` por **Guilherme Meloni**
 
 ⭐ Se esse projeto te ajudou, deixa uma estrelinha — significa muito!
 
