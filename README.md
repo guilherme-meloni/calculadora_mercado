@@ -37,7 +37,9 @@ Não é mais uma lista de compras. É uma ferramenta de **controle financeiro re
 🔥 Vite        → Build ultra-rápido com Hot Module Replacement (HMR).
 🐋 Docker      → Container isolado. Sobe em segundos em qualquer servidor.
 ⚙️  Nginx       → Serve os arquivos estáticos com mínimo consumo de memória.
-📦 LocalStorage → Suas listas ficam salvas no navegador. Sem backend. Sem cadastro.
+📦 LocalStorage → Suas listas ficam salvas no navegador. Sem cadastro.
+📷 Scanner → Lê código de barras pela câmera (ZXing) e busca o produto na mercado-api.
+🗄️ mercado-api → API Node/Express com catálogo por código de barras e histórico de preços.
 ```
 
 ---
@@ -48,10 +50,12 @@ Não é mais uma lista de compras. É uma ferramenta de **controle financeiro re
 📁 calculadora-mercado/
 │
 ├── 📁 src/
-│   ├── 📁 components/        # TopBar, InputCard, ItemList e outros blocos visuais
+│   ├── 📁 components/        # Scanner, listas, histórico de preços e blocos visuais
 │   ├── 📁 lib/
-│   │   └── 📄 store.js       # ❤️ O coração do app — Svelte Stores + LocalStorage
+│   │   ├── 📄 store.js       # ❤️ O coração do app — Svelte Stores + LocalStorage
+│   │   └── 📄 productApi.js  # Cliente da mercado-api (produto e preços)
 │   └── 📄 App.svelte         # Componente raiz que orquestra tudo
+├── 📁 mercado-api/           # API Node/Express: catálogo e histórico de preços (SQLite)
 │
 ├── 📄 nginx.conf             # Roteamento SPA (evita 404 no refresh)
 ├── 📄 Dockerfile             # Imagem de produção otimizada
