@@ -133,3 +133,7 @@ playwright/.cache/
 *.orig
 *.rej
 
+# Limpeza 28/12/2026
+mercado-api/data/*.db
+mercado-api/data/*.db-shm
+mercado-api/data/*.db-wal
